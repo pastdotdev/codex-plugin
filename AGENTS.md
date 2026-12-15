@@ -137,9 +137,13 @@ Use `updateState` for every change. Keep transcript hashes and pending sessions 
     (`isError`), never a crash. A call is one recall, redacted as every query is (rule 5), and reads
     the same `~/.past/config.json`. Its page (up to a hundred memories within 2,000 tokens, each with
     its moment, a "replaced" mark and the source excerpts) and the prompt hook's ten memories were
-    set by measurement: change them with a measurement. The block before a prompt names the tool in
-    one line, which is how the model learns to call it; the line rides inside a block the script
-    already drops from what it sends (rule 12), so it changes nothing that travels.
+    set by measurement: change them with a measurement. The block at the start of a session and the
+    block before a prompt both tell the model to call the tool with its own question before it
+    answers or starts work, even when the block shows nothing related, and they say so when past.dev
+    answered with nothing too. The tool's description and the server's instructions say the same.
+    Nothing is printed when past.dev could not be asked. Change this wording with a measurement,
+    on prompts that need no recall beside the ones that do. The lines ride inside a block the script already drops from what it sends
+    (rule 12), so they change nothing that travels.
 14. **A sitting is sent with the connection it was typed under.** `state.json` keeps, per session,
     the connections its prompts were typed under (`connections`, under `hosts.codex`: a fingerprint of the key and the
     address, empty while the machine has no key, each with the time it began; the first covers the

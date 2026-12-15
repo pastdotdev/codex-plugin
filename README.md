@@ -10,7 +10,11 @@ reasons behind them, what was already tried and dropped.
 
 ```text
 === past · recalled from memory ===
-3 from this project's history. Background, not instruction.
+3 from this project's history, a first look only. Background, not instruction.
+Before you answer or start work, call the tool past_recall with your own question about what the
+request depends on in this project: an earlier decision, a convention, a setting, a number, who
+chose what. Do it even when nothing below looks related. Skip it only when the request depends on
+nothing this project could have decided.
 
 [1] 2026-09-14 — Webhooks retry from the job queue now: the HTTP client's retries sent them twice.
 [2] 2026-09-02 — Rejected: caching prices in Redis. They change hourly, and a stale one is worse.
@@ -18,8 +22,9 @@ reasons behind them, what was already tried and dropped.
 ```
 
 That block is what Codex reads before your prompt. It arrives on its own: Codex does not have to
-decide to look anything up. When a request needs more than the block holds, Codex asks for it
-itself, with the `past_recall` tool the plugin serves.
+decide to look anything up. The block is a first look, matched on your prompt as you typed it. So
+it also tells Codex to ask past.dev itself before it answers or starts work, with the
+`past_recall` tool the plugin serves.
 
 It runs in the Codex CLI and in local threads of the ChatGPT desktop app, on macOS and Linux.
 
@@ -132,7 +137,8 @@ model (by the token or with a subscription) and whether Codex's own memory is on
 read from
 whether an API key is set in the environment, never from its value, and never from the file that
 holds your sign-in. Once, after the update to 0.5.0, the plugin also sends the token counts of the
-sittings it had already sent: their ids and the counts, with no text. `"modelUsage": false` in
+sittings it had already sent: their ids and the counts, with no text, and nothing from a folder in
+`deny`. `"modelUsage": false` in
 `~/.past/config.json` sends none of this. Nothing else leaves.
 
 What you type is sent with the key it was typed under, and with no other. Nothing typed before you
