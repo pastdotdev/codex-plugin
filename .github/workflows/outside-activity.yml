@@ -1,0 +1,27 @@
+# Posts issues, pull requests, reviews, comments and discussions from people
+# outside the pastdotdev organization to Slack. The steps are in
+# pastdotdev/.github/.github/workflows/outside-activity.yml.
+name: Outside activity
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  pull_request_review_comment:
+    types: [created]
+  discussion:
+    types: [created]
+  discussion_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  notify:
+    uses: pastdotdev/.github/.github/workflows/outside-activity.yml@main
+    secrets: inherit
