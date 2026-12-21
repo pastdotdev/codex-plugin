@@ -106,7 +106,7 @@ with a subscription) and whether Codex's own memory is on. past.dev uses them to
 on the project's Dashboard. How the model is paid for is read from whether an API key is set in the
 environment, never from its value, and never from the file that holds your sign-in. Once, after the
 update to 0.5.0, the token counts of the sittings already sent go too: their ids and the counts,
-with no text. That is all.
+with no text, and nothing from a folder in `deny`. That is all.
 
 Not sent: tool calls and their output, file contents, diffs, command output, subagent threads, and
 anything Codex or a hook injected rather than a person typing it. Strings that look like keys,
@@ -128,10 +128,11 @@ Codex plugins carry skills rather than commands. Name one with `$`:
 | `$past:search` | search past.dev from the terminal, for you; Codex uses its `past_recall` tool for itself |
 
 **And a recall tool.** The plugin also serves `past_recall`, on a small MCP server of its own
-(`.mcp.json`, run by the same script). The block before a prompt holds what was recalled for it;
-when the request depends on something that block does not hold, Codex calls `past_recall` with a
-question of its own and reads up to a hundred dated memories, within 2,000 tokens. Each call is one
-recall. The server runs outside Codex's sandbox, so it reaches past.dev without asking, and it only
+(`.mcp.json`, run by the same script). The block before a prompt is a first look, matched on the
+prompt as typed. It tells Codex to call `past_recall` with a question of its own before it answers
+or starts work that an earlier decision could bear on, even when the block shows nothing related.
+A call returns up to a hundred dated memories, within 2,000 tokens. Each call is one recall, so a
+prompt that leads to a piece of work usually spends two: the hook's and Codex's own. The server runs outside Codex's sandbox, so it reaches past.dev without asking, and it only
 reads, so its tool is approved in advance. `codex mcp list` shows it as `past`.
 
 Codex runs a command in a sandbox with no network. The skills that reach past.dev ask for the
