@@ -1,6 +1,6 @@
 # Posts issues, pull requests, reviews, comments and discussions from people
 # outside the pastdotdev organization to Slack. The steps are in
-# pastdotdev/.github/.github/workflows/outside-activity.yml.
+# pastdotdev/.github/.github/workflows/outside-activity-reusable.yml.
 name: Outside activity
 
 on:
@@ -23,5 +23,5 @@ permissions: {}
 
 jobs:
   notify:
-    uses: pastdotdev/.github/.github/workflows/outside-activity.yml@main
+    uses: pastdotdev/.github/.github/workflows/outside-activity-reusable.yml@main
     secrets: inherit
